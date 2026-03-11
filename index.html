@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Два пончика и чашка кофе</title>
+  <style>
+    :root {
+      --bg: #f8f1e7;
+      --bg-soft: #fffaf4;
+      --primary: #6f4e37;
+      --primary-dark: #4b3124;
+      --accent: #c08b5c;
+      --accent-soft: #e8c9a7;
+      --text: #2f241d;
+      --text-light: #6f6258;
+      --white: #ffffff;
+      --shadow: 0 12px 30px rgba(75, 49, 36, 0.12);
+      --radius: 20px;
+      --transition: 0.3s ease;
+      --nav-height: 78px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(180deg, #fffaf4 0%, #f8f1e7 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 96px 0;
+      scroll-margin-top: 95px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      line-height: 1.1;
+      margin-bottom: 16px;
+      color: var(--primary-dark);
+    }
+
+    .section-subtitle {
+      max-width: 700px;
+      color: var(--text-light);
+      margin-bottom: 40px;
+      font-size: 1.05rem;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 250, 244, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(111, 78, 55, 0.1);
+      min-height: var(--nav-height);
+    }
+
+    .nav {
+      min-height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 14px 0;
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--primary-dark);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      position: relative;
+      font-weight: 500;
+      color: var(--text);
+      transition: color var(--transition);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .hero {
+      padding: 72px 0 96px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(192, 139, 92, 0.12);
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 5vw, 4.8rem);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      color: var(--primary-dark);
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--text-light);
+      max-width: 620px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: 0 10px 20px rgba(111, 78, 55, 0.22);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      background: var(--primary-dark);
+      box-shadow: 0 16px 26px rgba(111, 78, 55, 0.28);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid rgba(111, 78, 55, 0.2);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-3px);
+      background: rgba(111, 78, 55, 0.06);
+    }
+
+    .hero-card {
+      position: relative;
+      min-height: 520px;
+      border-radius: 32px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top right, rgba(255, 255, 255, 0.45), transparent 30%),
+        linear-gradient(145deg, #8b5e3c 0%, #6f4e37 45%, #4b3124 100%);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .hero-card::before,
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .hero-card::before {
+      width: 220px;
+      height: 220px;
+      top: -40px;
+      right: -50px;
+    }
+
+    .hero-card::after {
+      width: 160px;
+      height: 160px;
+      bottom: 100px;
+      left: -50px;
+    }
+
+    .drink-visual {
+      position: absolute;
+      top: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 320px;
+      border-radius: 120px 120px 40px 40px;
+      background: linear-gradient(180deg, #fff7ef 0%, #f3d9bf 18%, #8f5c39 20%, #6c452c 100%);
+      border: 8px solid rgba(255,255,255,0.28);
+      box-shadow: inset 0 -20px 40px rgba(0,0,0,0.12), 0 18px 40px rgba(0,0,0,0.2);
+    }
+
+    .drink-visual::before {
+      content: "";
+      position: absolute;
+      top: 26px;
+      left: 24px;
+      right: 24px;
+      height: 42px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.6);
+    }
+
+    .drink-visual::after {
+      content: "";
+      position: absolute;
+      right: -34px;
+      top: 88px;
+      width: 54px;
+      height: 104px;
+      border: 10px solid rgba(255,255,255,0.38);
+      border-left: none;
+      border-radius: 0 60px 60px 0;
+    }
+
+    .card-note {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(10px);
+      color: #fff8f1;
+    }
+
+    .card-note h3 {
+      margin-bottom: 8px;
+      font-size: 1.25rem;
+    }
+
+    .about-grid,
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(111, 78, 55, 0.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .story-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .story-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--bg-soft);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .story-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(75, 49, 36, 0.08);
+    }
+
+    .story-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(192, 139, 92, 0.16);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .about-highlight {
+      background: linear-gradient(145deg, #fffaf4 0%, #f3e0cb 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .about-highlight blockquote {
+      font-size: clamp(1.3rem, 2.2vw, 2rem);
+      line-height: 1.25;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 20px;
+    }
+
+    .about-highlight p {
+      color: var(--text-light);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .menu-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.78);
+      border: 1px solid rgba(111, 78, 55, 0.08);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .menu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 36px rgba(75, 49, 36, 0.16);
+    }
+
+    .menu-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(192,139,92,0.06) 100%);
+      pointer-events: none;
+    }
+
+    .drink-badge {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(192, 139, 92, 0.14);
+      color: var(--primary);
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .menu-card h3 {
+      font-size: 1.28rem;
+      margin-bottom: 10px;
+      color: var(--primary-dark);
+    }
+
+    .menu-card p {
+      color: var(--text-light);
+      margin-bottom: 16px;
+      min-height: 76px;
+    }
+
+    .price {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .contact-card {
+      display: grid;
+      gap: 18px;
+    }
+
+    .contact-item {
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--bg-soft);
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .contact-item:hover {
+      transform: translateX(4px);
+      background: #fff6ec;
+    }
+
+    .contact-item strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .map-card {
+      position: relative;
+      min-height: 100%;
+      background: linear-gradient(135deg, #f0dfc8 0%, #ddba92 100%);
+      overflow: hidden;
+    }
+
+    .map-card::before,
+    .map-card::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.18);
+    }
+
+    .map-card::before {
+      width: 220px;
+      height: 220px;
+      right: -80px;
+      top: -70px;
+    }
+
+    .map-card::after {
+      width: 160px;
+      height: 160px;
+      left: -40px;
+      bottom: -40px;
+    }
+
+    .map-pin {
+      width: 74px;
+      height: 74px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      background: var(--primary);
+      margin: 16px 0 24px;
+      position: relative;
+      box-shadow: 0 16px 28px rgba(75, 49, 36, 0.2);
+    }
+
+    .map-pin::after {
+      content: "";
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      background: var(--accent-soft);
+      border-radius: 50%;
+      top: 24px;
+      left: 24px;
+    }
+
+    .footer {
+      padding: 28px 0 40px;
+      color: var(--text-light);
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid,
+      .menu-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-card {
+        min-height: 460px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .hero {
+        padding-top: 42px;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .contact-grid,
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        min-height: 400px;
+      }
+
+      .drink-visual {
+        width: 190px;
+        height: 260px;
+        top: 42px;
+      }
+
+      .section {
+        padding: 76px 0;
+      }
+
+      .section-title {
+        margin-bottom: 12px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: min(100% - 20px, 1120px);
+      }
+
+      .nav-links {
+        font-size: 0.95rem;
+        gap: 14px;
+      }
+
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+
+      .hero p,
+      .section-subtitle {
+        font-size: 0.98rem;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .panel,
+      .menu-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a href="#hero" class="logo">Два пончика <span>и чашка кофе</span></a>
+      <nav class="nav-links">
+        <a href="#about">О компании</a>
+        <a href="#menu">Меню</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">☕ свежая обжарка • тёплая атмосфера</div>
+          <h1>два пончика,<br>одна пауза,<br>идеальный кофе</h1>
+          <p>
+            Уютная кофейня для тех, кто любит мягкий свет, насыщенный вкус и десерты,
+            ради которых хочется зайти «всего на пять минут» и остаться подольше.
+          </p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary">Посмотреть меню</a>
+            <a href="#contacts" class="btn btn-secondary">Найти нас</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="drink-visual" aria-hidden="true"></div>
+          <div class="card-note">
+            <h3>фирменная подача</h3>
+            <p>Авторские кофейные напитки, свежие пончики и тёплый сервис каждый день — от первого эспрессо до вечернего латте.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section-title">О компании</h2>
+        <p class="section-subtitle">
+          «Два пончика и чашка кофе» началась с простой идеи: создать место, где вкусный кофе и домашняя выпечка
+          делают день немного мягче, теплее и лучше.
+        </p>
+
+        <div class="about-grid">
+          <div class="panel">
+            <div class="story-list">
+              <div class="story-item">
+                <div class="story-icon">🍩</div>
+                <div>
+                  <strong>Сначала были пончики</strong>
+                  <p>Мы начинали с маленькой витрины свежей выпечки и быстро поняли, что идеальную пару к ней составляет только по-настоящему хороший кофе.</p>
+                </div>
+              </div>
+
+              <div class="story-item">
+                <div class="story-icon">☕</div>
+                <div>
+                  <strong>Потом появился кофе</strong>
+                  <p>Мы отобрали зерно с мягким шоколадно-ореховым профилем и настроили рецепты так, чтобы каждая чашка была стабильной и насыщенной.</p>
+                </div>
+              </div>
+
+              <div class="story-item">
+                <div class="story-icon">🤎</div>
+                <div>
+                  <strong>И получилось место с характером</strong>
+                  <p>Сейчас это городская кофейня с тёплой атмосферой, авторским меню и привычкой узнавать гостей по любимому заказу.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel about-highlight">
+            <blockquote>
+              «мы верим, что лучший кофе — это не только вкус, но и ощущение, с которым ты выходишь из кофейни»
+            </blockquote>
+            <p>
+              Именно поэтому мы уделяем внимание всему: зерну, молоку, сиропам, текстуре теста, музыке в зале и тому самому ощущению уюта, ради которого хочется вернуться.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="container">
+        <h2 class="section-title">Предварительный просмотр меню</h2>
+        <p class="section-subtitle">
+          Несколько наших любимых позиций, с которых обычно и начинается знакомство с кофейней.
+        </p>
+
+        <div class="menu-grid">
+          <article class="menu-card">
+            <span class="drink-badge">хит продаж</span>
+            <h3>Карамельный латте</h3>
+            <p>Нежный эспрессо, бархатное молоко и домашняя карамель с лёгкой солоноватой нотой.</p>
+            <div class="price">220 ₽</div>
+          </article>
+
+          <article class="menu-card">
+            <span class="drink-badge">авторский</span>
+            <h3>Мокко «Пончик»</h3>
+            <p>Шоколадный мокко с корицей и воздушной сливочной пеной — десертный, глубокий и уютный.</p>
+            <div class="price">240 ₽</div>
+          </article>
+
+          <article class="menu-card">
+            <span class="drink-badge">освежающий</span>
+            <h3>Айс-раф ваниль</h3>
+            <p>Холодный раф с ванильным акцентом и кремовой текстурой для жаркого дня и долгих прогулок.</p>
+            <div class="price">250 ₽</div>
+          </article>
+
+          <article class="menu-card">
+            <span class="drink-badge">классика</span>
+            <h3>Флэт уайт</h3>
+            <p>Плотный кофейный вкус, тонкая молочная текстура и идеальный баланс для тех, кто любит кофе по-настоящему.</p>
+            <div class="price">210 ₽</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container">
+        <h2 class="section-title">Контакты</h2>
+        <p class="section-subtitle">
+          Заходите за утренним кофе, встречайтесь с друзьями днём или забегайте за пончиками вечером.
+        </p>
+
+        <div class="contact-grid">
+          <div class="panel contact-card">
+            <div class="contact-item">
+              <strong>Часы работы</strong>
+              Пн–Пт: 08:00–21:00<br>
+              Сб–Вс: 09:00–22:00
+            </div>
+
+            <div class="contact-item">
+              <strong>Адрес</strong>
+              ул. Кофейная, 12<br>
+              центр города, рядом с парком
+            </div>
+
+            <div class="contact-item">
+              <strong>Связаться с нами</strong>
+              +7 (900) 123-45-67<br>
+              hello@2donutscoffee.ru
+            </div>
+          </div>
+
+          <div class="panel map-card">
+            <div class="map-pin" aria-hidden="true"></div>
+            <h3 style="font-size: 1.5rem; margin-bottom: 12px; color: var(--primary-dark);">Мы рядом</h3>
+            <p style="max-width: 360px; color: var(--text);">
+              Удобная локация для короткой паузы в течение дня. Забирайте кофе с собой или оставайтесь внутри — у нас мягкий свет, спокойная музыка и тот самый запах свежей выпечки.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      © 2026 «Два пончика и чашка кофе» — кофе, ради которого хочется вернуться.
+    </div>
+  </footer>
+</body>
+</html>
